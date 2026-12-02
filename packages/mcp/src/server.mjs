@@ -181,6 +181,49 @@ export function createServer(registry, { runner, only } = {}) {
   )
 
   registerTool(
+    "list_themes",
+    {
+      title: "List built-in themes",
+      description: "Built-in color themes (the gallery's accent presets) that apply_theme can write into a project.",
+      annotations: { readOnlyHint: true },
+    },
+    async () => {
+      const { loadThemes } = await import(/* turbopackIgnore: true */ "./theme.mjs")
+      return text(loadThemes().map((t) => ({ name: t.name, primary: t.light["--primary"] ?? "(project default)", hasDarkVariant: !!t.dark })))
+    }
+  )
+
+  registerTool(
+    "apply_theme",
+    {
+      title: "Apply a theme to a project",
+      description:
+        "Write a theme into the project's stylesheet (path from components.json) as a managed block at the end, so re-running replaces it. " +
+        "Pick a built-in theme (list_themes), set radius, and/or override any shadcn CSS variable for light and dark. " +
+        "Use theme 'neutral' to reset. Cloned themes from clone_style_from_url can be passed as variables/dark_variables.",
+      inputSchema: {
+        cwd: z.string().describe("absolute path to the project root"),
+        theme: z.string().optional().describe("built-in theme name, e.g. 'blue'"),
+        radius: z.number().min(0).max(2).optional().describe("corner radius in rem, e.g. 0.625"),
+        variables: z.record(z.string(), z.string()).optional().describe("light-mode overrides, e.g. {'--primary': 'oklch(0.55 0.2 260)'}; also used for dark unless dark_variables is set"),
+        dark_variables: z.record(z.string(), z.string()).optional().describe("dark-mode overrides"),
+      },
+      annotations: { destructiveHint: false },
+    },
+    async ({ cwd, theme, radius, variables, dark_variables }) => {
+      const problem = projectProblem(cwd)
+      if (problem) return fail(problem)
+      try {
+        const { applyTheme } = await import(/* turbopackIgnore: true */ "./theme.mjs")
+        const r = applyTheme(cwd, { theme, radius, variables, darkVariables: dark_variables })
+        return text(`Applied theme to ${r.file} (${r.light} light and ${r.dark} dark variables). Re-run to change it.`)
+      } catch (e) {
+        return fail(e.message)
+      }
+    }
+  )
+
+  registerTool(
     "add_components",
     {
       title: "Add components to a project",

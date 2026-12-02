@@ -1,0 +1,107 @@
+[
+  {
+    "name": "neutral",
+    "light": {}
+  },
+  {
+    "name": "linear",
+    "light": {
+      "--primary": "oklch(0.712 0.151 249.883)",
+      "--primary-foreground": "oklch(0.986 0.003 286.351)",
+      "--ring": "oklch(0.75 0.151 249.883)",
+      "--sidebar-primary": "oklch(0.712 0.151 249.883)",
+      "--chart-1": "oklch(0.88 0.151 249.883)",
+      "--chart-2": "oklch(0.75 0.151 249.883)",
+      "--chart-3": "oklch(0.712 0.151 249.883)",
+      "--chart-4": "oklch(0.632 0.151 249.883)",
+      "--chart-5": "oklch(0.552 0.151 249.883)",
+      "--background": "oklch(0.139 0.003 246.256)",
+      "--foreground": "oklch(0.978 0.001 197.139)",
+      "--card": "oklch(0.172 0.003 247.98)"
+    },
+    "dark": {
+      "--primary": "oklch(0.592 0.151 249.883)",
+      "--primary-foreground": "oklch(0.852 0.003 286.351)",
+      "--ring": "oklch(0.630 0.151 249.883)",
+      "--sidebar-primary": "oklch(0.592 0.151 249.883)",
+      "--chart-1": "oklch(0.760 0.151 249.883)",
+      "--chart-2": "oklch(0.630 0.151 249.883)",
+      "--chart-3": "oklch(0.592 0.151 249.883)",
+      "--chart-4": "oklch(0.512 0.151 249.883)",
+      "--chart-5": "oklch(0.672 0.151 249.883)",
+      "--background": "oklch(0.259 0.003 246.256)",
+      "--foreground": "oklch(0.853 0.001 197.139)",
+      "--card": "oklch(0.292 0.003 247.98)"
+    }
+  },
+  {
+    "name": "blue",
+    "light": {
+      "--primary": "oklch(0.546 0.245 262.881)",
+      "--primary-foreground": "oklch(0.97 0.014 254.604)",
+      "--ring": "oklch(0.623 0.214 259.815)",
+      "--sidebar-primary": "oklch(0.546 0.245 262.881)",
+      "--chart-1": "oklch(0.809 0.105 251.813)",
+      "--chart-2": "oklch(0.623 0.214 259.815)",
+      "--chart-3": "oklch(0.546 0.245 262.881)",
+      "--chart-4": "oklch(0.488 0.243 264.376)",
+      "--chart-5": "oklch(0.424 0.199 265.638)"
+    }
+  },
+  {
+    "name": "green",
+    "light": {
+      "--primary": "oklch(0.596 0.145 163.225)",
+      "--primary-foreground": "oklch(0.979 0.021 166.113)",
+      "--ring": "oklch(0.696 0.17 162.48)",
+      "--sidebar-primary": "oklch(0.596 0.145 163.225)",
+      "--chart-1": "oklch(0.845 0.143 164.978)",
+      "--chart-2": "oklch(0.696 0.17 162.48)",
+      "--chart-3": "oklch(0.596 0.145 163.225)",
+      "--chart-4": "oklch(0.508 0.118 165.612)",
+      "--chart-5": "oklch(0.432 0.095 166.913)"
+    }
+  },
+  {
+    "name": "violet",
+    "light": {
+      "--primary": "oklch(0.541 0.281 293.009)",
+      "--primary-foreground": "oklch(0.969 0.016 293.756)",
+      "--ring": "oklch(0.606 0.25 292.717)",
+      "--sidebar-primary": "oklch(0.541 0.281 293.009)",
+      "--chart-1": "oklch(0.811 0.111 293.571)",
+      "--chart-2": "oklch(0.606 0.25 292.717)",
+      "--chart-3": "oklch(0.541 0.281 293.009)",
+      "--chart-4": "oklch(0.491 0.27 292.581)",
+      "--chart-5": "oklch(0.432 0.232 292.759)"
+    }
+  },
+  {
+    "name": "orange",
+    "light": {
+      "--primary": "oklch(0.646 0.222 41.116)",
+      "--primary-foreground": "oklch(0.98 0.016 73.684)",
+      "--ring": "oklch(0.705 0.213 47.604)",
+      "--sidebar-primary": "oklch(0.646 0.222 41.116)",
+      "--chart-1": "oklch(0.837 0.128 66.29)",
+      "--chart-2": "oklch(0.705 0.213 47.604)",
+      "--chart-3": "oklch(0.646 0.222 41.116)",
+      "--chart-4": "oklch(0.553 0.195 38.402)",
+      "--chart-5": "oklch(0.47 0.157 37.304)"
+    }
+  },
+  {
+    "name": "rose",
+    "light": {
+      "--primary": "oklch(0.586 0.253 17.585)",
+      "--primary-foreground": "oklch(0.969 0.015 12.422)",
+      "--ring": "oklch(0.645 0.246 16.439)",
+      "--sidebar-primary": "oklch(0.586 0.253 17.585)",
+      "--chart-1": "oklch(0.81 0.117 11.638)",
+      "--chart-2": "oklch(0.645 0.246 16.439)",
+      "--chart-3": "oklch(0.586 0.253 17.585)",
+      "--chart-4": "oklch(0.514 0.222 16.935)",
+      "--chart-5": "oklch(0.455 0.188 13.697)"
+    }
+  }
+]

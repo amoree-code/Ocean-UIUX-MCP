@@ -58,6 +58,8 @@ Ask in plain words, in any project:
 | `init_project` | `shadcn init` with Radix, nova and RTL, or creates a new Next.js app |
 | `search_design_inspiration` | best-effort web search for live sites matching a style descriptor |
 | `clone_style_from_url` | clones a live site's real CSS variables/colors into a shadcn `--primary`/`--background`/... theme (light + dark) |
+| `list_themes` | built-in color themes (neutral, linear, blue, green, violet, orange, rose) |
+| `apply_theme` | writes a theme, radius and any CSS-variable overrides (light and dark) into the project stylesheet as one managed block; re-run to replace, `neutral` to reset |
 
 `clone_style_from_url` opens the site in headless Chromium (downloads on first use, ~150MB
 one-time) and reads its actual CSS custom properties, or samples computed colors/radius/font

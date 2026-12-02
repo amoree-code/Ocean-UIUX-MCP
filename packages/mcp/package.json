@@ -1,16 +1,47 @@
 {
   "name": "ocean-uiux-mcp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "MCP server for a shadcn/ui registry: 109 RTL-ready components and blocks (radix-nova) any AI client can search and install by name, plus cloning live sites' design tokens into shadcn themes.",
-  "keywords": ["mcp", "model-context-protocol", "shadcn", "shadcn-ui", "registry", "rtl", "arabic", "react", "nextjs", "radix"],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "shadcn",
+    "shadcn-ui",
+    "registry",
+    "rtl",
+    "arabic",
+    "react",
+    "nextjs",
+    "radix"
+  ],
   "license": "MIT",
   "author": "AMEER ABDULKAREEM JABBAR LAMI",
-  "repository": { "type": "git", "url": "git+https://github.com/amoree-code/Ocean-UIUX-MCP.git", "directory": "packages/mcp" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amoree-code/Ocean-UIUX-MCP.git",
+    "directory": "packages/mcp"
+  },
   "type": "module",
-  "bin": { "ocean-uiux-mcp": "bin/cli.mjs" },
-  "exports": { "./server": "./src/server.mjs", "./registry": "./src/registry.mjs" },
-  "files": ["bin", "src", "registry", "previews", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md"],
-  "engines": { "node": ">=20" },
+  "bin": {
+    "ocean-uiux-mcp": "bin/cli.mjs"
+  },
+  "exports": {
+    "./server": "./src/server.mjs",
+    "./registry": "./src/registry.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "registry",
+    "previews",
+    "themes.json",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "bundle": "node scripts/bundle.mjs",
     "test": "node --test test/*.test.mjs",
