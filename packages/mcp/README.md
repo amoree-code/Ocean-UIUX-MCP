@@ -79,8 +79,16 @@ import { DirectionProvider } from "@/components/ui/direction" // add_components 
 </html>
 ```
 
-Sidebar, Calendar and Pagination carry side-specific classes (`data-[side=left]`). Review them in RTL
-layouts, as shadcn's own RTL guide recommends.
+Calendar and Pagination flip on their own (chevrons, weekday and page order, week-number side).
+
+`Sidebar` does not. Its `side` prop is physical: it pins with `left`/`right`, so in RTL it stays on
+the left and overlaps the page. Pass the side yourself:
+
+```tsx
+<Sidebar side={dir === "rtl" ? "right" : "left"}>
+```
+
+The demos and blocks in this registry are shadcn's own and keep `side="left"`.
 
 ## Environment
 
