@@ -48,7 +48,7 @@ test("exposes the six tools and usage instructions", async () => {
 
 test("empty search lists every component but hides dependency-only items", async () => {
   const all = (await call("search_components", {})).json()
-  assert.equal(all.length, 114)
+  assert.equal(all.length, 109)
   assert.ok(!all.some((i) => i.name === "use-as-ref"))
 })
 

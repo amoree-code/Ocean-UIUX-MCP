@@ -44,6 +44,8 @@ function readStored(): Settings {
 export function GalleryProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = React.useState<Settings>(defaults)
 
+  // Hydrate from localStorage after mount so server and first client render match.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   React.useEffect(() => setSettings(readStored()), [])
 
   React.useEffect(() => {

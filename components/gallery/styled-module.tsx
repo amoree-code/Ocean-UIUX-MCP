@@ -53,6 +53,7 @@ export function StyledModule({
   slug: string
   className?: string
 }) {
+  // lazyFor returns a module-cached component, so its identity is stable across renders.
   const Comp = lazyFor(kind, style, slug)
   if (!Comp) {
     return <p className="p-4 text-xs text-muted-foreground">No {kind} for {slug} yet.</p>
@@ -61,6 +62,7 @@ export function StyledModule({
     <div className={cn(`style-${style}`, className)} data-style={style}>
       <ModuleBoundary key={`${style}:${slug}`} label={`${slug} (${style})`}>
         <React.Suspense fallback={<Skeleton className="h-full min-h-24 w-full" />}>
+          {/* eslint-disable-next-line react-hooks/static-components */}
           <Comp />
         </React.Suspense>
       </ModuleBoundary>

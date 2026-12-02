@@ -15,7 +15,9 @@
     "registry:build": "node scripts/build-registry.mjs",
     "mcp": "node packages/mcp/bin/cli.mjs",
     "mcp:bundle": "pnpm --filter ocean-uiux-mcp bundle",
-    "mcp:test": "pnpm --filter ocean-uiux-mcp test"
+    "mcp:test": "pnpm --filter ocean-uiux-mcp test",
+    "vet": "node scripts/vet-registry.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm vet && pnpm mcp:test"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -66,7 +68,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^10",
+    "eslint": "^9.39.5",
     "eslint-config-next": "16.3.4",
     "prettier": "^3.9.6",
     "prettier-plugin-tailwindcss": "^0.8.1",

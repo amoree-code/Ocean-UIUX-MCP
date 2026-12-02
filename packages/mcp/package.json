@@ -1,7 +1,7 @@
 {
   "name": "ocean-uiux-mcp",
   "version": "1.1.0",
-  "description": "MCP server for a shadcn/ui registry: 114 RTL-ready components and blocks (radix-nova) any AI client can search and install by name, plus cloning live sites' design tokens into shadcn themes.",
+  "description": "MCP server for a shadcn/ui registry: 109 RTL-ready components and blocks (radix-nova) any AI client can search and install by name, plus cloning live sites' design tokens into shadcn themes.",
   "keywords": ["mcp", "model-context-protocol", "shadcn", "shadcn-ui", "registry", "rtl", "arabic", "react", "nextjs", "radix"],
   "license": "MIT",
   "author": "AMEER ABDULKAREEM JABBAR LAMI",

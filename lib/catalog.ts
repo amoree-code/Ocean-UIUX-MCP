@@ -5,7 +5,7 @@ export type CatalogEntry = {
   /** registry item this demo exercises; null for multi-component overviews */
   ui: string | null
   /** registry the ui item comes from; official items are vendored per style */
-  source: "shadcn" | "@kibo-ui" | "@diceui" | "@magicui" | "@cult-ui" | "@animate-ui" | "@aceternity"
+  source: "shadcn" | "@kibo-ui" | "@diceui" | "@magicui" | "@cult-ui"
   /**
    * Set for full-page blocks (a whole dashboard/login page, not a small reusable component):
    * the real route that renders it live, so the gallery links out instead of trying to
@@ -100,11 +100,6 @@ export const catalog: CatalogEntry[] = [
   { slug: "dock", title: "Dock", category: "Navigation", ui: "dock", source: "@cult-ui" },
   { slug: "expandable", title: "Expandable Card", category: "Data Display", ui: "expandable", source: "@cult-ui" },
   { slug: "timer", title: "Timer", category: "Feedback", ui: "timer", source: "@cult-ui" },
-  { slug: "typing-text", title: "Typing Text", category: "Data Display", ui: "primitives-texts-typing", source: "@animate-ui" },
-  { slug: "highlight-text", title: "Highlight Text", category: "Data Display", ui: "primitives-texts-highlight", source: "@animate-ui" },
-  { slug: "animated-tooltip", title: "Animated Tooltip", category: "Overlays", ui: "animated-tooltip", source: "@aceternity" },
-  { slug: "flip-words", title: "Flip Words", category: "Data Display", ui: "flip-words", source: "@aceternity" },
-  { slug: "wobble-card", title: "Wobble Card", category: "Data Display", ui: "wobble-card", source: "@aceternity" },
   { slug: "dashboard-01", title: "Dashboard", category: "Blocks", ui: "dashboard-01", source: "shadcn", route: "/dashboard" },
   { slug: "login-01", title: "Login", category: "Blocks", ui: "login-01", source: "shadcn", route: "/login-01" },
   { slug: "login-02", title: "Login (Cover Image)", category: "Blocks", ui: "login-02", source: "shadcn", route: "/login-02" },

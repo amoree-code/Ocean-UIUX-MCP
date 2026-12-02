@@ -2,11 +2,10 @@
 
 A personal shadcn/ui registry with a demo gallery, exposed to every AI client through MCP.
 
-- **116 components**: 90 official shadcn (radix-nova, RTL logical classes — including 27 full-page
+- **109 components**: 88 official shadcn (radix-nova, RTL logical classes — including 27 full-page
   blocks: `dashboard-01`, 5 login and 5 signup pages, and 16 sidebar variants, live at
   [`/dashboard`](https://ocean-uiux-mcp.vercel.app/dashboard) and friends) and
-  26 vetted community components (`@kibo-ui`, `@diceui`, `@magicui`, `@cult-ui`, `@animate-ui`,
-  `@aceternity`).
+  21 vetted community components (`@kibo-ui`, `@diceui`, `@magicui`, `@cult-ui`).
 - **Gallery**: docs-style browser — sidebar nav with search grouped by category, click a component
   or block for its live preview, all 8 official styles side by side, RTL/LTR, dark mode, accent
   and radius controls.

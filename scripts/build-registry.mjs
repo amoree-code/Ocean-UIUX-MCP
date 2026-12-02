@@ -30,8 +30,6 @@ const upstream = {
   "@diceui": (n) => `https://diceui.com/r/radix-nova/${n}.json`,
   "@magicui": (n) => `https://magicui.design/r/${n}`,
   "@cult-ui": (n) => `https://www.cult-ui.com/r/${n}.json`,
-  "@animate-ui": (n) => `https://animate-ui.com/r/${n}.json`,
-  "@aceternity": (n) => `https://ui.aceternity.com/registry/${n}.json`,
 }
 
 // Upstream ships these as a Next.js App Router `registry:page` file, which has nowhere
