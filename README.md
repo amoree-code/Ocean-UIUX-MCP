@@ -24,7 +24,10 @@ npx -y ocean-uiux-mcp doctor
 
 Then ask for a component by name in any project, for example "add a kanban board and a tags input".
 Tools: `search_components`, `get_component`, `add_components`, `init_project`,
-`search_design_inspiration`, `clone_style_from_url`.
+`search_design_inspiration`, `clone_style_from_url`, `list_themes`, `apply_theme`.
+
+`apply_theme` writes a built-in theme, radius and any CSS-variable overrides into the project's
+stylesheet as a single managed block at the end of the file, so re-running replaces it.
 
 `clone_style_from_url` clones a live site's real design tokens (colors, radius, font) into a
 shadcn theme (light + dark), via headless Chromium. Point it at this repo as `cwd` and the

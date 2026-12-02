@@ -33,13 +33,15 @@ async function call(name, args) {
   return { error: Boolean(r.isError), body, json: () => JSON.parse(body) }
 }
 
-test("exposes the six tools and usage instructions", async () => {
+test("exposes the eight tools and usage instructions", async () => {
   const { tools } = await client.listTools()
   assert.deepEqual(tools.map((t) => t.name).sort(), [
     "add_components",
+    "apply_theme",
     "clone_style_from_url",
     "get_component",
     "init_project",
+    "list_themes",
     "search_components",
     "search_design_inspiration",
   ])
@@ -127,4 +129,57 @@ test("get_component lists sibling components its usage example imports", async (
   assert.match(r.install, /"card", "badge"/)
   const plain = JSON.parse((await client.callTool({ name: "get_component", arguments: { name: "badge" } })).content[0].text)
   assert.equal(plain.usageAlsoNeeds, undefined)
+})
+
+// ---- theme layer ----
+const { upsertBlock, themeBlock, START, END, applyTheme } = await import("../src/theme.mjs")
+
+function themeProject(css = ":root { --primary: red; }\n") {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ocean-theme-"))
+  fs.writeFileSync(path.join(dir, "package.json"), "{}")
+  fs.mkdirSync(path.join(dir, "app"))
+  fs.writeFileSync(path.join(dir, "app/globals.css"), css)
+  fs.writeFileSync(path.join(dir, "components.json"), JSON.stringify({ tailwind: { css: "app/globals.css" } }))
+  return dir
+}
+
+test("upsertBlock replaces the managed block instead of duplicating it", () => {
+  const once = upsertBlock("a{}\n", themeBlock({ light: { "--primary": "blue" } }))
+  const twice = upsertBlock(once, themeBlock({ light: { "--primary": "green" } }))
+  assert.equal(twice.split(START).length - 1, 1)
+  assert.equal(twice.split(END).length - 1, 1)
+  assert.match(twice, /green/)
+  assert.doesNotMatch(twice, /blue/)
+})
+
+test("list_themes returns built-ins and apply_theme writes them", async () => {
+  const names = (await call("list_themes", {})).json().map((t) => t.name)
+  assert.ok(names.includes("neutral") && names.includes("blue"))
+  const dir = themeProject()
+  try {
+    const r = await call("apply_theme", { cwd: dir, theme: "blue", radius: 0.5 })
+    assert.equal(r.error, false, r.body)
+    const css = fs.readFileSync(path.join(dir, "app/globals.css"), "utf8")
+    assert.match(css, /--radius: 0\.5rem/)
+    assert.match(css, /:root \{ --primary: red; \}/, "existing css untouched")
+    await call("apply_theme", { cwd: dir, theme: "neutral" })
+    assert.equal(fs.readFileSync(path.join(dir, "app/globals.css"), "utf8").split(START).length - 1, 1)
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test("apply_theme rejects unsafe variable names and values", async () => {
+  const dir = themeProject()
+  try {
+    for (const variables of [{ "primary": "red" }, { "--x": "red; } body { display:none" }, { "--x": "</style>" }]) {
+      const r = await call("apply_theme", { cwd: dir, variables })
+      assert.equal(r.error, true, JSON.stringify(variables))
+    }
+    assert.equal((await call("apply_theme", { cwd: dir, theme: "nope" })).error, true)
+    assert.throws(() => applyTheme(dir, { radius: 5 }))
+    assert.equal(fs.readFileSync(path.join(dir, "app/globals.css"), "utf8"), ":root { --primary: red; }\n")
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
 })
