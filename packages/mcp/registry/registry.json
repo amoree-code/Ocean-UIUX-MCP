@@ -121,33 +121,6 @@
       ]
     },
     {
-      "name": "animated-tooltip",
-      "type": "registry:ui",
-      "title": "Animated Tooltip",
-      "description": "Avatar stack that reveals a name/role card that follows the cursor on hover; team lists, reviewer avatars. team hover card فريق تلميح",
-      "author": "Manu Arora <hi@manuarora.in>",
-      "dependencies": [
-        "motion"
-      ],
-      "categories": [
-        "Overlays"
-      ],
-      "meta": {
-        "source": "@aceternity",
-        "upstream": "https://ui.aceternity.com/registry/animated-tooltip.json",
-        "examples": [
-          "animated-tooltip"
-        ]
-      },
-      "files": [
-        {
-          "path": "components/ui/animated-tooltip.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/animated-tooltip.tsx"
-        }
-      ]
-    },
-    {
       "name": "announcement",
       "type": "registry:ui",
       "title": "Announcement",
@@ -1170,33 +1143,6 @@
       ]
     },
     {
-      "name": "flip-words",
-      "type": "registry:ui",
-      "title": "Flip Words",
-      "description": "Cycles through a list of words with a blur/scale exit and letter-by-letter entrance; rotating headlines. cycling words rotator نص متبدل",
-      "author": "Manu Arora <hi@manuarora.in>",
-      "dependencies": [
-        "motion"
-      ],
-      "categories": [
-        "Data Display"
-      ],
-      "meta": {
-        "source": "@aceternity",
-        "upstream": "https://ui.aceternity.com/registry/flip-words.json",
-        "examples": [
-          "flip-words"
-        ]
-      },
-      "files": [
-        {
-          "path": "components/ui/flip-words.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/flip-words.tsx"
-        }
-      ]
-    },
-    {
       "name": "gantt",
       "type": "registry:ui",
       "title": "Gantt",
@@ -1233,26 +1179,6 @@
           "path": "components/kibo-ui/gantt/index.tsx",
           "type": "registry:ui",
           "target": "components/kibo-ui/gantt/index.tsx"
-        }
-      ]
-    },
-    {
-      "name": "hooks-use-is-in-view",
-      "type": "registry:hook",
-      "title": "useIsInView",
-      "description": "A hook that allows you to check if an element is in view.",
-      "dependencies": [
-        "motion"
-      ],
-      "meta": {
-        "source": "@animate-ui",
-        "upstream": "https://animate-ui.com/r/hooks-use-is-in-view.json"
-      },
-      "files": [
-        {
-          "path": "hooks/use-is-in-view.tsx",
-          "type": "registry:hook",
-          "target": "hooks/use-is-in-view.tsx"
         }
       ]
     },
@@ -1502,23 +1428,6 @@
         {
           "path": "components/ui/label.tsx",
           "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "lib-get-strict-context",
-      "type": "registry:lib",
-      "title": "getStrictContext",
-      "description": "A hook that allows you to create a strict context.",
-      "meta": {
-        "source": "@animate-ui",
-        "upstream": "https://animate-ui.com/r/lib-get-strict-context.json"
-      },
-      "files": [
-        {
-          "path": "lib/get-strict-context.tsx",
-          "type": "registry:lib",
-          "target": "lib/get-strict-context.tsx"
         }
       ]
     },
@@ -2032,65 +1941,6 @@
         {
           "path": "components/ui/popover.tsx",
           "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "primitives-texts-highlight",
-      "type": "registry:ui",
-      "title": "Highlight Text",
-      "description": "Animates a highlight/marker sweep behind text on scroll into view. marker sweep emphasis تمييز نص",
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "{{OCEAN_UIUX_REGISTRY}}/hooks-use-is-in-view.json"
-      ],
-      "categories": [
-        "Data Display"
-      ],
-      "meta": {
-        "source": "@animate-ui",
-        "upstream": "https://animate-ui.com/r/primitives-texts-highlight.json",
-        "examples": [
-          "highlight-text"
-        ]
-      },
-      "files": [
-        {
-          "path": "components/animate-ui/primitives/texts/highlight.tsx",
-          "type": "registry:ui",
-          "target": "components/animate-ui/primitives/texts/highlight.tsx"
-        }
-      ]
-    },
-    {
-      "name": "primitives-texts-typing",
-      "type": "registry:ui",
-      "title": "Typing Text",
-      "description": "Text that types itself out character by character, optionally looping. typewriter effect animation كتابة متحركة",
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "{{OCEAN_UIUX_REGISTRY}}/hooks-use-is-in-view.json",
-        "{{OCEAN_UIUX_REGISTRY}}/lib-get-strict-context.json"
-      ],
-      "categories": [
-        "Data Display"
-      ],
-      "meta": {
-        "source": "@animate-ui",
-        "upstream": "https://animate-ui.com/r/primitives-texts-typing.json",
-        "examples": [
-          "typing-text"
-        ]
-      },
-      "files": [
-        {
-          "path": "components/animate-ui/primitives/texts/typing.tsx",
-          "type": "registry:ui",
-          "target": "components/animate-ui/primitives/texts/typing.tsx"
         }
       ]
     },
@@ -3871,33 +3721,6 @@
         {
           "path": "hooks/use-mobile.ts",
           "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "wobble-card",
-      "type": "registry:ui",
-      "title": "Wobble Card",
-      "description": "Card that tilts toward the cursor with a parallax inner layer; feature panels, stat tiles. tilt parallax hover بطاقة تفاعلية",
-      "author": "Manu Arora <hi@manuarora.in>",
-      "dependencies": [
-        "motion"
-      ],
-      "categories": [
-        "Data Display"
-      ],
-      "meta": {
-        "source": "@aceternity",
-        "upstream": "https://ui.aceternity.com/registry/wobble-card.json",
-        "examples": [
-          "wobble-card"
-        ]
-      },
-      "files": [
-        {
-          "path": "components/ui/wobble-card.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/wobble-card.tsx"
         }
       ]
     }

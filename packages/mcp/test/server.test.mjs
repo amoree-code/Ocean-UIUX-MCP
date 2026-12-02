@@ -48,7 +48,7 @@ test("exposes the six tools and usage instructions", async () => {
 
 test("empty search lists every component but hides dependency-only items", async () => {
   const all = (await call("search_components", {})).json()
-  assert.equal(all.length, 114)
+  assert.equal(all.length, 109)
   assert.ok(!all.some((i) => i.name === "use-as-ref"))
 })
 
@@ -109,4 +109,22 @@ test("materialised registry points dependencies at real files", () => {
   const dir = fs.readdirSync(cache).map((v) => path.join(cache, v, "r"))[0]
   const dialog = JSON.parse(fs.readFileSync(path.join(dir, "dialog.json"), "utf8"))
   for (const dep of dialog.registryDependencies) assert.ok(fs.existsSync(dep), `missing ${dep}`)
+})
+
+test("dedupeRtlClasses collapses doubled rtl: tokens the shadcn CLI leaves behind", async () => {
+  const { dedupeRtlClasses } = await import("../src/postinstall.mjs")
+  assert.equal(
+    dedupeRtlClasses('"-translate-x-1/2 rtl:translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2"'),
+    '"-translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2"'
+  )
+  assert.equal(dedupeRtlClasses('"rtl:a rtl:b rtl:a"'), '"rtl:a rtl:b rtl:a"') // only adjacent repeats
+  assert.equal(dedupeRtlClasses('"rtl:a rtl:a rtl:a x"'), '"rtl:a x"')
+})
+
+test("get_component lists sibling components its usage example imports", async () => {
+  const r = JSON.parse((await client.callTool({ name: "get_component", arguments: { name: "card" } })).content[0].text)
+  assert.ok(r.usageAlsoNeeds.includes("badge"), JSON.stringify(r.usageAlsoNeeds))
+  assert.match(r.install, /"card", "badge"/)
+  const plain = JSON.parse((await client.callTool({ name: "get_component", arguments: { name: "badge" } })).content[0].text)
+  assert.equal(plain.usageAlsoNeeds, undefined)
 })

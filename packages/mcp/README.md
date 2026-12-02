@@ -4,12 +4,11 @@ An MCP server for a curated [shadcn/ui](https://ui.shadcn.com) registry. Name a 
 AI client (Claude Code, Codex, Cursor, VS Code, Windsurf, Claude Desktop) and it gets searched, explained
 and installed into your project with the shadcn CLI.
 
-- **114 components.** 88 official shadcn components in the `radix-nova` style — including 27
-  full-page blocks (`dashboard-01`, 5 login pages, 5 signup pages, 16 sidebar variants) — plus 26
-  vetted community components (Kibo UI, Dice UI, Magic UI, Cult UI, Animate UI, Aceternity): kanban,
+- **109 components.** 88 official shadcn components in the `radix-nova` style — including 27
+  full-page blocks (`dashboard-01`, 5 login pages, 5 signup pages, 16 sidebar variants) — plus 21
+  vetted community components (Kibo UI, Dice UI, Magic UI, Cult UI): kanban,
   gantt, tree, stepper, timeline, tags-input, file-upload, dropzone, color-picker, rating, sortable,
-  number-ticker, marquee, dock, expandable card, timer, typing text, highlight text, flip words,
-  wobble card, animated tooltip and more.
+  number-ticker, marquee, dock, expandable card, timer and more.
 - **RTL-ready.** Components use logical classes (`ms-`, `pe-`, `start-`), so they flip for Arabic
   and Kurdish. `init_project` turns RTL on.
 - **Self-contained.** The registry ships inside the package, with every dependency resolved in it.
