@@ -159,9 +159,17 @@ export function createServer(registry, { runner, only } = {}) {
       }
       const full = await registry.item(found.name)
       const usage = registry.examples(found.meta?.examples)
+      // The example may use sibling components (a Badge inside a Card) that the install doesn't pull in.
+      const known = new Set(items.map((i) => i.name))
+      const provided = new Set([found.name, ...(full.registryDependencies ?? []).map((d) => path.basename(d, ".json"))])
+      const alsoNeeds = [
+        ...new Set(usage.flatMap((u) => [...u.code.matchAll(/from "@\/components\/ui\/([\w-]+)"/g)].map((m) => m[1]))),
+      ].filter((n) => known.has(n) && !provided.has(n))
+      const allNames = [found.name, ...alsoNeeds]
       return text({
         ...summary(found),
-        install: `add_components({ names: ["${found.name}"], cwd: "<project root>" })`,
+        install: `add_components({ names: [${allNames.map((n) => `"${n}"`).join(", ")}], cwd: "<project root>" })`,
+        ...(alsoNeeds.length ? { usageAlsoNeeds: alsoNeeds } : {}),
         dependencies: full.dependencies ?? [],
         registryDependencies: (full.registryDependencies ?? []).map((d) => path.basename(d, ".json")),
         files: full.files.map((f) => f.target ?? f.path),
@@ -196,8 +204,12 @@ export function createServer(registry, { runner, only } = {}) {
       const unknown = resolved.filter(([, i]) => !i).map(([n]) => n)
       if (unknown.length) return fail(`Unknown component(s): ${unknown.join(", ")}. Use search_components.`)
       const refs = await Promise.all(resolved.map(([, i]) => registry.itemRef(i.name)))
+      const startedAt = Date.now() - 1000
       const { code, out } = await run([...(await shadcnCmd()), "add", ...refs, "-y", ...(overwrite ? ["--overwrite"] : [])], cwd)
       if (code !== 0) return fail(`shadcn add failed (exit ${code}):\n${out}`)
+      // loaded lazily: only the write path needs it, and the hosted read-only route must not bundle its fs walk
+      const { dedupeInstalled } = await import(/* turbopackIgnore: true */ "./postinstall.mjs")
+      dedupeInstalled(cwd, startedAt)
       return text(`Installed ${resolved.map(([, i]) => i.name).join(", ")} into ${cwd}\n\n${out}`)
     }
   )
